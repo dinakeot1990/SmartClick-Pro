@@ -27,7 +27,7 @@
         </activity>
 
         <service
-            android:name=".RideAutoAcceptService"
+            android:name=".ScreenTapSlideService"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
             android:exported="false">
             <intent-filter>

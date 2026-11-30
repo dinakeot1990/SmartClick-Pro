@@ -12,6 +12,9 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var tvStatus: TextView
     private lateinit var btnEnableAccessibility: Button
+    private lateinit var btnStartTap: Button
+    private lateinit var btnStartSlide: Button
+    private lateinit var btnStopAction: Button
     private lateinit var btnTestToast: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,10 +23,38 @@ class MainActivity : AppCompatActivity() {
 
         tvStatus = findViewById(R.id.tvStatus)
         btnEnableAccessibility = findViewById(R.id.btnEnableAccessibility)
+        btnStartTap = findViewById(R.id.btnStartTap)
+        btnStartSlide = findViewById(R.id.btnStartSlide)
+        btnStopAction = findViewById(R.id.btnStopAction)
         btnTestToast = findViewById(R.id.btnTestToast)
 
         btnEnableAccessibility.setOnClickListener {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        }
+
+        btnStartTap.setOnClickListener {
+            val service = ScreenTapSlideService.instance
+            if (service == null) {
+                Toast.makeText(this, "पहले Accessibility ON करें", Toast.LENGTH_SHORT).show()
+            } else {
+                service.startTapLoop(540f, 1200f, 150L)
+                Toast.makeText(this, "Continuous Tap शुरू", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        btnStartSlide.setOnClickListener {
+            val service = ScreenTapSlideService.instance
+            if (service == null) {
+                Toast.makeText(this, "पहले Accessibility ON करें", Toast.LENGTH_SHORT).show()
+            } else {
+                service.startSlideLoop(540f, 1400f, 540f, 600f, 350L)
+                Toast.makeText(this, "Continuous Slide शुरू", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        btnStopAction.setOnClickListener {
+            ScreenTapSlideService.instance?.stopAction()
+            Toast.makeText(this, "Tap / Slide बंद किया गया", Toast.LENGTH_SHORT).show()
         }
 
         btnTestToast.setOnClickListener {

@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">SmartClick Pro</string>
+    <string name="default_upi_id">9954681428@naviaxis</string>
+    <string name="default_telegram_link">https://t.me/captain_smart_pro</string>
+    <string name="default_whatsapp_link">https://whatsapp.com/channel/0029Vb9Z55AJENxvhtncAy1G</string>
+    <string name="accessibility_service_description">SmartClick Pro auto-clicker and swipe helper for screen automation.</string>
+</resources>

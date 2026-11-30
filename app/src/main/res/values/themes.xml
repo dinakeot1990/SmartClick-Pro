@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.SmartClickPro" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#D4AF37</item>
+        <item name="colorOnPrimary">#0A0A0D</item>
+        <item name="colorSecondary">#F6D365</item>
+        <item name="android:windowBackground">#0A0A0D</item>
+        <item name="android:statusBarColor">#0A0A0D</item>
+    </style>
+
+    <style name="Theme.SmartClickPro.NoActionBar" parent="Theme.SmartClickPro">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+</resources>

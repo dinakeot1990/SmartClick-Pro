@@ -1,52 +1,474 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:background="@color/bg_black"
+    android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/tvStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="20dp"
-        android:text="Accessibility Service: OFF"
-        android:textSize="18sp"
-        android:textStyle="bold" />
-
-    <Button
-        android:id="@+id/btnEnableAccessibility"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:text="Enable Accessibility" />
+        android:orientation="vertical"
+        android:padding="16dp">
 
-    <Button
-        android:id="@+id/btnStartTap"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:text="Start Continuous Tap" />
+        <!-- Top Bar: Left Admin Panel | Right Three Dots -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_gold_3d_card"
+            android:elevation="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
 
-    <Button
-        android:id="@+id/btnStartSlide"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:text="Start Continuous Slide" />
+            <Button
+                android:id="@+id/btnOpenAdminPanel"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:background="@drawable/btn_gold_3d"
+                android:paddingHorizontal="14dp"
+                android:text="Admin Panel"
+                android:textColor="@color/bg_black"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
-    <Button
-        android:id="@+id/btnStopAction"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:text="Stop Tap / Slide" />
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="SMARTCLICK PRO"
+                android:textColor="@color/gold_bright"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
-    <Button
-        android:id="@+id/btnTestToast"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Test App" />
+            <ImageButton
+                android:id="@+id/btnCustomerThreeDots"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Menu"
+                android:src="@android:drawable/ic_menu_more"
+                android:tint="@color/gold_bright" />
+        </LinearLayout>
 
-</LinearLayout>
+        <!-- Top 3D Vehicle Badge Header (Visible Above Customer Profile) -->
+        <LinearLayout
+            android:id="@+id/layoutTopVehicleBadge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_gold_3d_card"
+            android:elevation="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <ImageView
+                android:id="@+id/ivTop3DVehicleLogo"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@color/bg_black"
+                android:elevation="6dp"
+                android:padding="6dp"
+                android:scaleType="centerInside"
+                android:src="@android:drawable/ic_menu_directions" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvTopVehicleTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="VEHICLE: BIKE"
+                    android:textColor="@color/gold_bright"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvTopCustomerSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="ID: Not Set | 3D HD Badge"
+                    android:textColor="@color/text_gray"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Customer ID Profile (No OTP: Name + Mobile ID + Photo + Vehicle Type) -->
+        <LinearLayout
+            android:id="@+id/layoutProfileCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_gold_3d_card"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvTrialBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="30-Day Free Trial Active | Status: ACTIVE"
+                android:textColor="@color/gold_bright"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/ivCustomerPhoto"
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:background="@drawable/bg_gold_3d_card"
+                    android:padding="4dp"
+                    android:scaleType="centerCrop"
+                    android:src="@android:drawable/ic_menu_camera" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <EditText
+                        android:id="@+id/etCustomerName"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:background="@color/bg_black"
+                        android:hint="Customer Name"
+                        android:paddingHorizontal="10dp"
+                        android:textColor="@color/text_white"
+                        android:textColorHint="@color/text_gray"
+                        android:textSize="14sp" />
+
+                    <EditText
+                        android:id="@+id/etCustomerMobileId"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@color/bg_black"
+                        android:hint="Mobile Number (User ID - No OTP)"
+                        android:inputType="phone"
+                        android:paddingHorizontal="10dp"
+                        android:textColor="@color/text_white"
+                        android:textColorHint="@color/text_gray"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Select Vehicle (Bike / Petrol Bike / E-Bike / E-Scooty / Car / Auto / E-Rickshaw / GoGo Auto):"
+                android:textColor="@color/gold_bright"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spVehicleType"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="6dp"
+                android:background="@color/bg_black"
+                android:paddingHorizontal="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPickCustomerPhoto"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_gold_3d"
+                    android:text="Select Photo"
+                    android:textColor="@color/bg_black"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnSaveCustomerId"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_gold_3d"
+                    android:text="Save ID"
+                    android:textColor="@color/bg_black"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Blocked User 200-Char Request + Screenshot Section -->
+        <LinearLayout
+            android:id="@+id/layoutBlockedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_gold_3d_card"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ID BLOCKED — Send Reason Request (Max 200 Chars) &amp; Screenshot"
+                android:textColor="@color/danger_red"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etBlockRequestMsg"
+                android:layout_width="match_parent"
+                android:layout_height="90dp"
+                android:layout_marginTop="10dp"
+                android:background="@color/bg_black"
+                android:gravity="top|start"
+                android:hint="Likhiye ID kis liye block hui hai (max 200 chars)..."
+                android:maxLength="200"
+                android:padding="10dp"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_gray" />
+
+            <ImageView
+                android:id="@+id/ivBlockScreenshotPreview"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginTop="10dp"
+                android:background="@color/bg_black"
+                android:scaleType="centerInside"
+                android:src="@android:drawable/ic_menu_gallery" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPickBlockScreenshot"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_gold_3d"
+                    android:text="Pick Screenshot"
+                    android:textColor="@color/bg_black"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnSendBlockRequest"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_gold_3d"
+                    android:text="Send Request"
+                    android:textColor="@color/bg_black"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Tap & Slide Controls -->
+        <LinearLayout
+            android:id="@+id/layoutTapSlideControls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_gold_3d_card"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvServiceStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Accessibility Service: OFF"
+                android:textColor="@color/gold_bright"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnEnableAccessibility"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_gold_3d"
+                android:text="Enable Accessibility"
+                android:textColor="@color/bg_black"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnStartTap"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_gold_3d"
+                android:text="Start Continuous Tap"
+                android:textColor="@color/bg_black"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnStartSlide"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_gold_3d"
+                android:text="Start Continuous Slide"
+                android:textColor="@color/bg_black"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnStopTapSlide"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_gold_3d"
+                android:text="Stop Tap / Slide"
+                android:textColor="@color/bg_black"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Trial Expiry QR / UPI Recharge Card -->
+        <LinearLayout
+            android:id="@+id/layoutPaymentCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_gold_3d_card"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvRechargeAlert"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="30 din ka trial khatam hone par recharge karein (QR / UPI)"
+                android:textColor="@color/gold_bright"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvUpiIdDisplay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="UPI ID: dinakeot@upi"
+                android:textColor="@color/text_white"
+                android:textSize="14sp" />
+
+            <ImageView
+                android:id="@+id/ivPaymentQr"
+                android:layout_width="180dp"
+                android:layout_height="180dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="10dp"
+                android:background="@color/bg_black"
+                android:scaleType="centerInside"
+                android:src="@android:drawable/ic_menu_gallery" />
+
+            <Button
+                android:id="@+id/btnPayUpi"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_gold_3d"
+                android:text="Pay via UPI / Recharge"
+                android:textColor="@color/bg_black"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Live Chat & HD Photo Upload -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_gold_3d_card"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Live Chat &amp; HD Screenshot / Photo"
+                android:textColor="@color/gold_bright"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvChatHistory"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/bg_black"
+                android:padding="10dp"
+                android:scrollbars="vertical"
+                android:text="Admin: Namaste! Yahan chat ya HD photo bhejein."
+                android:textColor="@color/text_white"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/etChatMessage"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/bg_black"
+                android:hint="Type message..."
+                android:paddingHorizontal="10dp"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_gray" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnAttachHdPhoto"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_gold_3d"
+                    android:text="HD Photo"
+                    android:textColor="@color/bg_black"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnSendChat"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_gold_3d"
+                    android:text="Send Chat"
+                    android:textColor="@color/bg_black"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

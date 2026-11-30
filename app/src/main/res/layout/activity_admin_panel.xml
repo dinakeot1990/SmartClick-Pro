@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_black"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Admin Top Bar with Right Three-Dot Menu -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_gold_3d_card"
+            android:elevation="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="ADMIN CONTROL PANEL"
+                android:textColor="@color/gold_bright"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnAdminThreeDots"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Admin Menu"
+                android:src="@android:drawable/ic_menu_more"
+                android:tint="@color/gold_bright" />
+        </LinearLayout>
+
+        <!-- Block / Unblock Customer ID + Trial Days -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_gold_3d_card"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Customer ID Block / Unblock &amp; Trial Days"
+                android:textColor="@color/gold_bright"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etTargetMobileId"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="10dp"
+                android:background="@color/bg_black"
+                android:hint="Customer Mobile ID (e.g. 9954681428)"
+                android:inputType="phone"
+                android:paddingHorizontal="10dp"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_gray" />
+
+            <EditText
+                android:id="@+id/etTrialDaysInput"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/bg_black"
+                android:hint="Trial Days (Default: 30)"
+                android:inputType="number"
+                android:paddingHorizontal="10dp"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_gray" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnBlockCustomer"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_gold_3d"
+                    android:text="Block ID"
+                    android:textColor="@color/bg_black"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnUnblockCustomer"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_gold_3d"
+                    android:text="Unblock &amp; Save Days"
+                    android:textColor="@color/bg_black"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Blocked Request (200 Chars + Screenshot) & HD Photo Download -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_gold_3d_card"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Customer Block Request (200 Chars) &amp; HD Photos"
+                android:textColor="@color/gold_bright"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvCustomerRequestsLog"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/bg_black"
+                android:padding="10dp"
+                android:text="Koi nayi block request ya HD photo aayegi to yahan dikhegi."
+                android:textColor="@color/text_white"
+                android:textSize="13sp" />
+
+            <ImageView
+                android:id="@+id/ivAdminReceivedHdPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="170dp"
+                android:layout_marginTop="10dp"
+                android:background="@color/bg_black"
+                android:scaleType="centerInside"
+                android:src="@android:drawable/ic_menu_gallery" />
+
+            <Button
+                android:id="@+id/btnDownloadHdPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_gold_3d"
+                android:text="Download HD Photo to Gallery"
+                android:textColor="@color/bg_black"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

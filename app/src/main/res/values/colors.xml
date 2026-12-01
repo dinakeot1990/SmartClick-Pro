@@ -5,6 +5,8 @@
     <color name="gold_primary">#D4AF37</color>
     <color name="text_white">#FFFFFF</color>
     <color name="text_gray">#B0B3B8</color>
+    <color name="danger_red">#E53935</color>
+    <color name="green_ok">#2E7D32</color>
     <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>
 </resources>

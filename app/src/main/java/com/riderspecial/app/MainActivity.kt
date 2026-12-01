@@ -5,42 +5,46 @@ import android.os.Bundle
 import android.provider.Settings
 import android.text.TextUtils
 import android.view.View
-import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
 
-    private var tvAccessibilityStatus: TextView? = null
+    private var statusView: TextView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        tvAccessibilityStatus = findViewById(R.id.tvAccessibilityStatus)
+        statusView = findViewByIdSafe("tvAccessibilityStatus") as? TextView
 
-        findViewById<View>(R.id.btnEnableAccessibility)?.setOnClickListener {
+        findViewByIdSafe("btnEnableAccessibility")?.setOnClickListener {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
 
-        findViewById<Button>(R.id.btnStartTap)?.setOnClickListener {
+        findViewByIdSafe("btnStartTap")?.setOnClickListener {
             openOverlayService("ACTION_SHOW_POPUP")
         }
 
-        findViewById<View>(R.id.btnStartSlide)?.setOnClickListener {
+        findViewByIdSafe("btnStartSlide")?.setOnClickListener {
             openOverlayService("ACTION_SHOW_POPUP")
         }
 
-        findViewById<View>(R.id.btnStopAction)?.setOnClickListener {
+        findViewByIdSafe("btnStopAction")?.setOnClickListener {
             val intent = Intent(this, ScreenTapSlideService::class.java).apply {
                 action = "ACTION_HIDE_POPUP"
             }
             startService(intent)
         }
 
-        findViewById<View>(R.id.btnOpenAdmin)?.setOnClickListener {
-            startActivity(Intent(this, AdminPanelActivity::class.java))
+        findViewByIdSafe("btnOpenAdmin")?.setOnClickListener {
+            try {
+                val adminClass = Class.forName("$packageName.AdminPanelActivity")
+                startActivity(Intent(this, adminClass))
+            } catch (_: Exception) {
+                Toast.makeText(this, "Admin Panel उपलब्ध नहीं है", Toast.LENGTH_SHORT).show()
+            }
         }
 
         updateAccessibilityLabel()
@@ -49,6 +53,11 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         updateAccessibilityLabel()
+    }
+
+    private fun findViewByIdSafe(idName: String): View? {
+        val resId = resources.getIdentifier(idName, "id", packageName)
+        return if (resId != 0) findViewById(resId) else null
     }
 
     private fun openOverlayService(actionName: String) {
@@ -75,7 +84,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateAccessibilityLabel() {
         val enabled = isAccessibilityEnabled()
-        tvAccessibilityStatus?.text = if (enabled) {
+        statusView?.text = if (enabled) {
             "Accessibility Service: ON"
         } else {
             "Accessibility Service: OFF"

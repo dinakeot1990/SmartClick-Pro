@@ -10,9 +10,9 @@
 
     <application
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_smartclick_logo"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@drawable/ic_smartclick_logo"
         android:supportsRtl="true"
         android:theme="@style/Theme.SmartClickPro"
         tools:targetApi="31">
@@ -33,7 +33,7 @@
 
         <service
             android:name=".ScreenTapSlideService"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:permission="android:permission.BIND_ACCESSIBILITY_SERVICE"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
